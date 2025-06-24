@@ -1,0 +1,2716 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Our fancy API",
+    "version": "0.0.0 (v1)",
+    "description": "So great, needs no docs"
+  },
+  "paths": {
+    "/api/v1/auth/token/as/{userId}/": {
+      "get": {
+        "operationId": "authTokenAsRetrieve",
+        "description": "Obtain access & refresh tokens by user ID.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTokenObtainByPhoneCode"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/auth/token/obtain-by-password/": {
+      "post": {
+        "operationId": "authTokenObtainByPasswordCreate",
+        "description": "Takes a set of user credentials and returns an access and refresh JSON web\ntoken pair to prove the authentication of those credentials.",
+        "tags": [
+          "auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenObtainPair"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenObtainPair"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenObtainPair"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenObtainPair"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/auth/token/obtain-by-sms-code/": {
+      "post": {
+        "operationId": "authTokenObtainBySmsCodeCreate",
+        "description": "Obtain access & refresh tokens by phone + SMS code.",
+        "tags": [
+          "auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenObtainByPhoneCode"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenObtainByPhoneCode"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenObtainByPhoneCode"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          },
+          {}
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseTokenObtainByPhoneCode"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/auth/token/refresh/": {
+      "post": {
+        "operationId": "authTokenRefreshCreate",
+        "description": "Takes a refresh type JSON web token and returns an access type JSON web\ntoken if the refresh token is valid.",
+        "tags": [
+          "auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenRefresh"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenRefresh"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenRefresh"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenRefresh"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/content/": {
+      "get": {
+        "operationId": "contentList",
+        "description": "Return detail-serialized created instance",
+        "parameters": [
+          {
+            "name": "ordering",
+            "required": false,
+            "in": "query",
+            "description": "Which field to use when ordering the results.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "A page number within the paginated result set.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "required": false,
+            "in": "query",
+            "description": "Number of results to return per page.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "A search term.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "content"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedContentFileRetrieveList"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "post": {
+        "operationId": "contentCreate",
+        "description": "Return detail-serialized created instance",
+        "tags": [
+          "content"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContentFileUpload"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/ContentFileUpload"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/ContentFileUpload"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentFileUpload"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/content/{id}/": {
+      "get": {
+        "operationId": "contentRetrieve",
+        "description": "Return detail-serialized created instance",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "A UUID string identifying this Файл контента.",
+            "required": true
+          }
+        ],
+        "tags": [
+          "content"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentFileRetrieve"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "put": {
+        "operationId": "contentUpdate",
+        "description": "Return detail-serialized created instance",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "A UUID string identifying this Файл контента.",
+            "required": true
+          }
+        ],
+        "tags": [
+          "content"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContentFileRetrieve"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/ContentFileRetrieve"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/ContentFileRetrieve"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentFileRetrieve"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "patch": {
+        "operationId": "contentPartialUpdate",
+        "description": "Return detail-serialized created instance",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "A UUID string identifying this Файл контента.",
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "pk",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "content"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedContentFileUpdate"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedContentFileUpdate"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedContentFileUpdate"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentFileRetrieve"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "delete": {
+        "operationId": "contentDestroy",
+        "description": "Return detail-serialized created instance",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "A UUID string identifying this Файл контента.",
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "pk",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "content"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/v1/content/bulk-delete/": {
+      "post": {
+        "operationId": "contentBulkDeleteCreate",
+        "description": "Return detail-serialized created instance",
+        "tags": [
+          "content"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContentFileBulkDelete"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/ContentFileBulkDelete"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/ContentFileBulkDelete"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/v1/content/bulk-upload/": {
+      "post": {
+        "operationId": "contentBulkUploadCreate",
+        "description": "Return detail-serialized created instance",
+        "parameters": [
+          {
+            "name": "ordering",
+            "required": false,
+            "in": "query",
+            "description": "Which field to use when ordering the results.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "A page number within the paginated result set.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "required": false,
+            "in": "query",
+            "description": "Number of results to return per page.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "A search term.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "content"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContentFileBulkUpload"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/ContentFileBulkUpload"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/ContentFileBulkUpload"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedContentFileRetrieveList"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/": {
+      "get": {
+        "operationId": "notificationsList",
+        "description": "Get all user notifications (optionally filtered by type).",
+        "parameters": [
+          {
+            "name": "ordering",
+            "required": false,
+            "in": "query",
+            "description": "Which field to use when ordering the results.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "A page number within the paginated result set.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "required": false,
+            "in": "query",
+            "description": "Number of results to return per page.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "A search term.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Notification type: invite, comment, content, member"
+          }
+        ],
+        "tags": [
+          "notifications"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedNotificationList"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/{id}/": {
+      "delete": {
+        "operationId": "notificationsDestroy",
+        "description": "Delete a specific notification by ID.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "notifications"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/{id}/mark-read/": {
+      "post": {
+        "operationId": "markNotificationAsRead",
+        "description": "Mark a specific notification as read.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "notifications"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/delete-all/": {
+      "delete": {
+        "operationId": "notificationsDeleteAllDestroy",
+        "description": "Delete all user notifications.",
+        "tags": [
+          "notifications"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/mark-read/": {
+      "post": {
+        "operationId": "markAllNotificationsAsRead",
+        "description": "Mark all or selected notifications as read by IDs or type.",
+        "tags": [
+          "notifications"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationMarkReadRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationMarkReadRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationMarkReadRequest"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/settings/": {
+      "get": {
+        "operationId": "notificationsSettingsRetrieve",
+        "description": "Get or update notification settings for the authenticated user.",
+        "tags": [
+          "notifications"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationSettings"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "patch": {
+        "operationId": "notificationsSettingsPartialUpdate",
+        "description": "Get or update notification settings for the authenticated user.",
+        "tags": [
+          "notifications"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedNotificationSettings"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedNotificationSettings"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedNotificationSettings"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationSettings"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/users/me/": {
+      "get": {
+        "operationId": "usersMeRetrieve",
+        "tags": [
+          "users"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "patch": {
+        "operationId": "usersMePartialUpdate",
+        "tags": [
+          "users"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedUserUpdate"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedUserUpdate"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedUserUpdate"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserUpdate"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "delete": {
+        "operationId": "usersMeDestroy",
+        "tags": [
+          "users"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/v1/users/me/comment-auth/": {
+      "get": {
+        "operationId": "usersMeCommentAuthRetrieve",
+        "description": "Get user cackle auth key",
+        "tags": [
+          "users"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserCommentToken"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/users/sign-in/": {
+      "post": {
+        "operationId": "usersSignInCreate",
+        "description": "User sign in or sign up.",
+        "tags": [
+          "users"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserSignIn"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/UserSignIn"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/UserSignIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          },
+          {}
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserAuthResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/users/sign-up/": {
+      "post": {
+        "operationId": "usersSignUpCreate",
+        "description": "User sign up.",
+        "tags": [
+          "users"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserSignUp"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/UserSignUp"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/UserSignUp"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          },
+          {}
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserAuthResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/vibes/": {
+      "get": {
+        "operationId": "vibesList",
+        "description": "ViewSet for managing Vibes.",
+        "parameters": [
+          {
+            "name": "ordering",
+            "required": false,
+            "in": "query",
+            "description": "Which field to use when ordering the results.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "A page number within the paginated result set.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "required": false,
+            "in": "query",
+            "description": "Number of results to return per page.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "A search term.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "vibes"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedVibeListList"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "post": {
+        "operationId": "vibesCreate",
+        "description": "ViewSet for managing Vibes.",
+        "tags": [
+          "vibes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeCreate"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeCreate"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VibeCreate"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/vibes/{id}/": {
+      "get": {
+        "operationId": "vibesRetrieve",
+        "description": "ViewSet for managing Vibes.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "A UUID string identifying this Вайб.",
+            "required": true
+          }
+        ],
+        "tags": [
+          "vibes"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VibeRetrieve"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "put": {
+        "operationId": "vibesUpdate",
+        "description": "ViewSet for managing Vibes.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "A UUID string identifying this Вайб.",
+            "required": true
+          }
+        ],
+        "tags": [
+          "vibes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeUpdate"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeUpdate"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VibeUpdate"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "patch": {
+        "operationId": "vibesPartialUpdate",
+        "description": "ViewSet for managing Vibes.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "A UUID string identifying this Вайб.",
+            "required": true
+          }
+        ],
+        "tags": [
+          "vibes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedVibeUpdate"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedVibeUpdate"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedVibeUpdate"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VibeUpdate"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "delete": {
+        "operationId": "vibesDestroy",
+        "description": "Delete a vibe.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "A UUID string identifying this Вайб.",
+            "required": true
+          }
+        ],
+        "tags": [
+          "vibes"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/v1/vibes/{id}/attach/": {
+      "post": {
+        "operationId": "vibesAttachCreate",
+        "description": "Attach one or multiple content files to a vibe.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "A UUID string identifying this Вайб.",
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "pk",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "vibes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeAttachContent"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeAttachContent"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeAttachContent"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/v1/vibes/actions/accept-invite/": {
+      "post": {
+        "operationId": "vibesActionsAcceptInviteCreate",
+        "description": "Accept a vibe invite.",
+        "tags": [
+          "vibes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeInviteRespond"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeInviteRespond"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeInviteRespond"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/v1/vibes/actions/invite-user/": {
+      "post": {
+        "operationId": "vibesActionsInviteUserCreate",
+        "description": "Invite a user to a vibe. Only the creator can invite.",
+        "tags": [
+          "vibes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeInviteUser"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeInviteUser"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeInviteUser"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/v1/vibes/actions/join-code/{code}/": {
+      "get": {
+        "operationId": "vibesActionsJoinCodeRetrieve",
+        "description": "Join a vibe by invite link using join code.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "schema": {
+              "type": "string",
+              "pattern": "^[^/]+$"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "vibes"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VibeShort"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/vibes/actions/leave/": {
+      "post": {
+        "operationId": "vibesActionsLeaveCreate",
+        "description": "Leave a vibe. Creator cannot leave their own vibe.",
+        "tags": [
+          "vibes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeLeave"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeLeave"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeLeave"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/v1/vibes/actions/reject-invite/": {
+      "post": {
+        "operationId": "vibesActionsRejectInviteCreate",
+        "description": "Reject a vibe invite.",
+        "tags": [
+          "vibes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeInviteRespond"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeInviteRespond"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeInviteRespond"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/v1/vibes/my/": {
+      "get": {
+        "operationId": "vibesMyList",
+        "description": "Retrieve vibes created by the authenticated user.",
+        "parameters": [
+          {
+            "name": "ordering",
+            "required": false,
+            "in": "query",
+            "description": "Which field to use when ordering the results.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "A page number within the paginated result set.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "required": false,
+            "in": "query",
+            "description": "Number of results to return per page.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "A search term.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "vibes"
+        ],
+        "security": [
+          {
+            "tokenAuth": []
+          },
+          {
+            "jwtAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedVibeListList"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CategoryEnum": {
+        "enum": [
+          "new_invite",
+          "new_comment",
+          "new_photo",
+          "new_video",
+          "new_like",
+          "add_member",
+          "remove_member"
+        ],
+        "type": "string",
+        "description": "* `new_invite` - New invite\n* `new_comment` - Новый комментарий\n* `new_photo` - Новое фото\n* `new_video` - Новое видео\n* `new_like` - Новый лайк\n* `add_member` - Участник добавлен в вайб\n* `remove_member` - Участник удалён из вайба"
+      },
+      "ContentFileBulkDelete": {
+        "type": "object",
+        "properties": {
+          "contentIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "required": [
+          "contentIds"
+        ]
+      },
+      "ContentFileBulkUpload": {
+        "type": "object",
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        },
+        "required": [
+          "files"
+        ]
+      },
+      "ContentFileRetrieve": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "contentType": {
+            "type": "string",
+            "readOnly": true,
+            "title": "Тип контента"
+          },
+          "objectKey": {
+            "type": "string",
+            "readOnly": true,
+            "title": "Ключ объекта в S3"
+          },
+          "description": {
+            "type": "string",
+            "readOnly": true,
+            "title": "Описание"
+          },
+          "tags": {
+            "readOnly": true,
+            "title": "Теги",
+            "description": "Список тегов в виде строк"
+          },
+          "vibe": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true,
+            "nullable": true,
+            "title": "Вайб",
+            "description": "Вайб, с которым связан этот контент (опционально)"
+          },
+          "contentUrl": {
+            "type": "string",
+            "readOnly": true
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "modified": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "nullable": true
+          }
+        },
+        "required": [
+          "contentType",
+          "contentUrl",
+          "created",
+          "description",
+          "id",
+          "modified",
+          "objectKey",
+          "tags",
+          "vibe"
+        ]
+      },
+      "ContentFileUpload": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "file"
+        ]
+      },
+      "GenderEnum": {
+        "enum": [
+          "male",
+          "female"
+        ],
+        "type": "string",
+        "description": "* `male` - Мужской\n* `female` - Женский"
+      },
+      "Notification": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TypeEnum"
+              }
+            ],
+            "readOnly": true
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CategoryEnum"
+              }
+            ],
+            "readOnly": true
+          },
+          "title": {
+            "type": "string",
+            "title": "Заголовок",
+            "maxLength": 255
+          },
+          "description": {
+            "type": "string",
+            "title": "Описание"
+          },
+          "unread": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "target": {
+            "type": "object",
+            "additionalProperties": {},
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "required": [
+          "category",
+          "createdAt",
+          "id",
+          "target",
+          "title",
+          "type",
+          "unread",
+          "updatedAt"
+        ]
+      },
+      "NotificationMarkReadRequest": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "type": {
+            "$ref": "#/components/schemas/TypeEnum"
+          }
+        }
+      },
+      "NotificationSettings": {
+        "type": "object",
+        "properties": {
+          "inviteEnabled": {
+            "type": "boolean",
+            "title": "Уведомления о приглашениях"
+          },
+          "commentEnabled": {
+            "type": "boolean",
+            "title": "Уведомления о комментариях"
+          },
+          "contentEnabled": {
+            "type": "boolean",
+            "title": "Уведомления о контенте"
+          },
+          "memberEnabled": {
+            "type": "boolean",
+            "title": "Уведомления о участниках"
+          }
+        }
+      },
+      "PaginatedContentFileRetrieveList": {
+        "type": "object",
+        "required": [
+          "count",
+          "results"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "example": 123
+          },
+          "next": {
+            "type": "string",
+            "nullable": true,
+            "format": "uri",
+            "example": "http://api.example.org/accounts/?page=4"
+          },
+          "previous": {
+            "type": "string",
+            "nullable": true,
+            "format": "uri",
+            "example": "http://api.example.org/accounts/?page=2"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContentFileRetrieve"
+            }
+          }
+        }
+      },
+      "PaginatedNotificationList": {
+        "type": "object",
+        "required": [
+          "count",
+          "results"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "example": 123
+          },
+          "next": {
+            "type": "string",
+            "nullable": true,
+            "format": "uri",
+            "example": "http://api.example.org/accounts/?page=4"
+          },
+          "previous": {
+            "type": "string",
+            "nullable": true,
+            "format": "uri",
+            "example": "http://api.example.org/accounts/?page=2"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Notification"
+            }
+          }
+        }
+      },
+      "PaginatedVibeListList": {
+        "type": "object",
+        "required": [
+          "count",
+          "results"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "example": 123
+          },
+          "next": {
+            "type": "string",
+            "nullable": true,
+            "format": "uri",
+            "example": "http://api.example.org/accounts/?page=4"
+          },
+          "previous": {
+            "type": "string",
+            "nullable": true,
+            "format": "uri",
+            "example": "http://api.example.org/accounts/?page=2"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VibeList"
+            }
+          }
+        }
+      },
+      "PatchedContentFileUpdate": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "file": {
+            "type": "string",
+            "format": "uri"
+          },
+          "vibe": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        }
+      },
+      "PatchedNotificationSettings": {
+        "type": "object",
+        "properties": {
+          "inviteEnabled": {
+            "type": "boolean",
+            "title": "Уведомления о приглашениях"
+          },
+          "commentEnabled": {
+            "type": "boolean",
+            "title": "Уведомления о комментариях"
+          },
+          "contentEnabled": {
+            "type": "boolean",
+            "title": "Уведомления о контенте"
+          },
+          "memberEnabled": {
+            "type": "boolean",
+            "title": "Уведомления о участниках"
+          }
+        }
+      },
+      "PatchedUserUpdate": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "title": "Имя",
+            "maxLength": 150
+          },
+          "lastName": {
+            "type": "string",
+            "title": "Фамилия",
+            "maxLength": 150
+          },
+          "birthdate": {
+            "type": "string",
+            "format": "date",
+            "nullable": true,
+            "title": "Дата рождения"
+          },
+          "avatar": {
+            "type": "string",
+            "format": "uri",
+            "nullable": true,
+            "title": "Аватар",
+            "pattern": "(?:jpg|jpeg|png|webp)$"
+          }
+        }
+      },
+      "PatchedVibeUpdate": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Заголовок",
+            "maxLength": 150
+          },
+          "description": {
+            "type": "string",
+            "nullable": true,
+            "title": "Описание"
+          },
+          "cover": {
+            "type": "string",
+            "format": "uri",
+            "nullable": true,
+            "title": "Обложка",
+            "pattern": "(?:jpg|jpeg|png|webp|heic)$"
+          }
+        }
+      },
+      "ResponseTokenObtainByPhoneCode": {
+        "type": "object",
+        "properties": {
+          "access": {
+            "type": "string"
+          },
+          "refresh": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "access",
+          "refresh"
+        ]
+      },
+      "TokenObtainByPhoneCode": {
+        "type": "object",
+        "properties": {
+          "phoneNumber": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "code",
+          "phoneNumber"
+        ]
+      },
+      "TokenObtainPair": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "writeOnly": true
+          },
+          "password": {
+            "type": "string",
+            "writeOnly": true
+          },
+          "access": {
+            "type": "string",
+            "readOnly": true
+          },
+          "refresh": {
+            "type": "string",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "access",
+          "password",
+          "refresh",
+          "username"
+        ]
+      },
+      "TokenRefresh": {
+        "type": "object",
+        "properties": {
+          "access": {
+            "type": "string",
+            "readOnly": true
+          },
+          "refresh": {
+            "type": "string",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "access",
+          "refresh"
+        ]
+      },
+      "TypeEnum": {
+        "enum": [
+          "invite",
+          "comment",
+          "content",
+          "member"
+        ],
+        "type": "string",
+        "description": "* `invite` - Invite\n* `comment` - Комментарий\n* `content` - Контент\n* `member` - Участник"
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "phoneNumber": {
+            "type": "string",
+            "readOnly": true
+          },
+          "firstName": {
+            "type": "string",
+            "readOnly": true,
+            "title": "Имя"
+          },
+          "lastName": {
+            "type": "string",
+            "readOnly": true,
+            "title": "Фамилия"
+          },
+          "birthdate": {
+            "type": "string",
+            "format": "date",
+            "readOnly": true,
+            "nullable": true,
+            "title": "Дата рождения"
+          },
+          "gender": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GenderEnum"
+              }
+            ],
+            "readOnly": true,
+            "title": "Пол"
+          },
+          "avatarUrl": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "rhash": {
+            "type": "string",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "avatarUrl",
+          "birthdate",
+          "firstName",
+          "gender",
+          "id",
+          "lastName",
+          "phoneNumber",
+          "rhash"
+        ]
+      },
+      "UserAuthResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "phoneNumber": {
+            "type": "string",
+            "readOnly": true
+          },
+          "isNewUser": {
+            "type": "boolean",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "id",
+          "isNewUser",
+          "phoneNumber"
+        ]
+      },
+      "UserCommentToken": {
+        "type": "object",
+        "properties": {
+          "signature": {
+            "type": "string"
+          },
+          "userJsonBase64": {
+            "type": "string"
+          },
+          "currentTimeMs": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "currentTimeMs",
+          "signature",
+          "userJsonBase64"
+        ]
+      },
+      "UserSignIn": {
+        "type": "object",
+        "properties": {
+          "phoneNumber": {
+            "type": "string",
+            "maxLength": 32
+          }
+        },
+        "required": [
+          "phoneNumber"
+        ]
+      },
+      "UserSignUp": {
+        "type": "object",
+        "properties": {
+          "phoneNumber": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "firstName": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 150
+          },
+          "lastName": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 150
+          }
+        },
+        "required": [
+          "phoneNumber"
+        ]
+      },
+      "UserUpdate": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "title": "Имя",
+            "maxLength": 150
+          },
+          "lastName": {
+            "type": "string",
+            "title": "Фамилия",
+            "maxLength": 150
+          },
+          "birthdate": {
+            "type": "string",
+            "format": "date",
+            "nullable": true,
+            "title": "Дата рождения"
+          },
+          "avatar": {
+            "type": "string",
+            "format": "uri",
+            "nullable": true,
+            "title": "Аватар",
+            "pattern": "(?:jpg|jpeg|png|webp)$"
+          }
+        },
+        "required": [
+          "firstName",
+          "lastName"
+        ]
+      },
+      "VibeAttachContent": {
+        "type": "object",
+        "properties": {
+          "contentIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "List of content file UUIDs to attach to the vibe"
+          }
+        },
+        "required": [
+          "contentIds"
+        ]
+      },
+      "VibeCreate": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Заголовок",
+            "maxLength": 150
+          },
+          "description": {
+            "type": "string",
+            "nullable": true,
+            "title": "Описание"
+          },
+          "cover": {
+            "type": "string",
+            "format": "uri",
+            "nullable": true,
+            "title": "Обложка",
+            "pattern": "(?:jpg|jpeg|png|webp|heic)$"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      },
+      "VibeInviteRespond": {
+        "type": "object",
+        "properties": {
+          "invite": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "invite"
+        ]
+      },
+      "VibeInviteUser": {
+        "type": "object",
+        "properties": {
+          "vibe": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "invitedUser": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "invitedUser",
+          "vibe"
+        ]
+      },
+      "VibeLeave": {
+        "type": "object",
+        "properties": {
+          "vibe": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "vibe"
+        ]
+      },
+      "VibeList": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "title": {
+            "type": "string",
+            "readOnly": true,
+            "title": "Заголовок"
+          },
+          "description": {
+            "type": "string",
+            "readOnly": true,
+            "nullable": true,
+            "title": "Описание"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "creatorName": {
+            "type": "string",
+            "readOnly": true
+          },
+          "inviteUrl": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "isNew": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "contentCount": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "modified": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "nullable": true
+          }
+        },
+        "required": [
+          "contentCount",
+          "coverUrl",
+          "created",
+          "creatorName",
+          "description",
+          "id",
+          "inviteUrl",
+          "isNew",
+          "modified",
+          "title"
+        ]
+      },
+      "VibeRetrieve": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "title": {
+            "type": "string",
+            "readOnly": true,
+            "title": "Заголовок"
+          },
+          "description": {
+            "type": "string",
+            "readOnly": true,
+            "nullable": true,
+            "title": "Описание"
+          },
+          "coverUrl": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "creatorName": {
+            "type": "string",
+            "readOnly": true
+          },
+          "inviteUrl": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "isNew": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "contentCount": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "modified": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "nullable": true
+          }
+        },
+        "required": [
+          "contentCount",
+          "coverUrl",
+          "created",
+          "creatorName",
+          "description",
+          "id",
+          "inviteUrl",
+          "isNew",
+          "modified",
+          "title"
+        ]
+      },
+      "VibeShort": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "title": {
+            "type": "string",
+            "readOnly": true,
+            "title": "Заголовок"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ]
+      },
+      "VibeUpdate": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Заголовок",
+            "maxLength": 150
+          },
+          "description": {
+            "type": "string",
+            "nullable": true,
+            "title": "Описание"
+          },
+          "cover": {
+            "type": "string",
+            "format": "uri",
+            "nullable": true,
+            "title": "Обложка",
+            "pattern": "(?:jpg|jpeg|png|webp|heic)$"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "jwtAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "tokenAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Token-based authentication with required prefix \"Token\""
+      }
+    }
+  }
+}

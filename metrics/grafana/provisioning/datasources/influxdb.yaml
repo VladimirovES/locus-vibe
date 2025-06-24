@@ -1,0 +1,13 @@
+apiVersion: 1
+
+datasources:
+  - name: InfluxDB
+    type: influxdb
+    access: proxy
+    url: http://influxdb:8086
+    database: locust
+    user: admin
+    password: password
+    isDefault: true
+    editable: true
+    uid: INFLUXDB_UID
