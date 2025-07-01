@@ -48,7 +48,6 @@ markdown-it-py==3.0.0
 MarkupSafe==3.0.2
 mdurl==0.1.2
 msgpack==1.1.0
-my-api-client==0.1.0
 mypy-extensions==1.0.0
 packaging==24.2
 pathspec==0.12.1
@@ -83,3 +82,5 @@ urllib3==2.3.0
 Werkzeug==3.1.3
 zope.event==5.0
 zope.interface==7.2
+
+git+ssh://git@liis-it.gitlab.yandexcloud.net/inner/tests/api-client-generator.git@locust-parse
