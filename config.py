@@ -33,7 +33,7 @@ class Config:
 
 
 
-def handle_assertions(func):
+def assertions(func):
     @wraps(func)
     def wrapper(self, *args, **kwargs):
         start_time = time.time()
